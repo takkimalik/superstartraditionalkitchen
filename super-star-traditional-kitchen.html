@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Star Traditional Kitchen — Al Khabaisi, Deira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rice:#F1E6CE;
+    --rice-deep:#E9DBBB;
+    --charcoal:#2A1A12;
+    --charcoal-soft:#5A4636;
+    --maroon:#7A2128;
+    --maroon-deep:#59171C;
+    --turmeric:#E0A233;
+    --brass:#A6783C;
+    --card:#FBF6EA;
+    --thread:rgba(42,26,18,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--rice);
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Fraunces', serif;}
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em;}
+  a{color:inherit;}
+
+  /* subtle woven-fabric texture on the rice background */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.05;
+    background-image:
+      repeating-linear-gradient(0deg, var(--charcoal) 0px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, var(--charcoal) 0px, transparent 1px, transparent 3px);
+  }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 0; border-bottom:1px solid var(--thread);
+  }
+  .brand-mark{display:flex; align-items:center; gap:10px;}
+  .brand-mark span{font-size:15px; font-weight:600; letter-spacing:0.03em;}
+  nav .links{display:flex; gap:26px; font-size:13px; text-transform:uppercase; letter-spacing:0.08em;}
+  nav .links a{text-decoration:none; opacity:0.75; transition:opacity .2s;}
+  nav .links a:hover{opacity:1;}
+  .call-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--maroon); color:var(--rice);
+    padding:9px 18px; border-radius:100px; font-size:13px; font-weight:500;
+    text-decoration:none; white-space:nowrap;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px;
+    align-items:center; padding:64px 0 40px;
+  }
+  .eyebrow{
+    font-size:12.5px; text-transform:uppercase; letter-spacing:0.18em;
+    color:var(--maroon); margin:0 0 18px; font-weight:600;
+  }
+  h1.display{
+    font-size:clamp(46px, 6.4vw, 78px);
+    line-height:0.98; font-weight:700; margin:0 0 8px; color:var(--charcoal);
+  }
+  h1.display em{font-style:italic; font-weight:500; color:var(--maroon);}
+  .hero p.lede{
+    font-size:17px; line-height:1.65; color:var(--charcoal-soft);
+    max-width:44ch; margin:20px 0 30px;
+  }
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--maroon); color:var(--rice); padding:14px 26px;
+    border-radius:100px; text-decoration:none; font-size:14.5px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-ghost{
+    border:1.5px solid var(--charcoal); color:var(--charcoal); padding:13px 26px;
+    border-radius:100px; text-decoration:none; font-size:14.5px; font-weight:600;
+  }
+  .rating-line{
+    margin-top:26px; font-size:13.5px; color:var(--charcoal-soft); display:flex; align-items:center; gap:10px;
+  }
+  .rating-line .stars{color:var(--turmeric); letter-spacing:2px;}
+
+  /* ---------- HANDI ILLUSTRATION ---------- */
+  .handi-stage{position:relative; display:flex; justify-content:center; align-items:flex-end; height:420px;}
+  .steam{position:absolute; bottom:230px; left:50%; transform:translateX(-50%); width:170px; height:180px;}
+  .steam path{
+    fill:none; stroke:var(--brass); stroke-width:4; stroke-linecap:round; opacity:0;
+    animation:rise 4.5s ease-in-out infinite;
+  }
+  .steam path:nth-child(2){animation-delay:1.2s;}
+  .steam path:nth-child(3){animation-delay:2.4s;}
+  @keyframes rise{
+    0%{opacity:0; transform:translateY(10px) scaleY(0.9);}
+    18%{opacity:0.55;}
+    70%{opacity:0.25;}
+    100%{opacity:0; transform:translateY(-38px) scaleY(1.08);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .steam path{animation:none; opacity:0.35;}
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:70px 0; position:relative;}
+  .divider{
+    display:flex; justify-content:center; padding:6px 0 0;
+  }
+  .section-head{max-width:640px; margin:0 auto 44px; text-align:center;}
+  .section-head .eyebrow{justify-content:center; display:flex;}
+  .section-head h2.display{font-size:clamp(30px,4vw,42px); margin:0 0 14px; font-weight:700;}
+  .section-head p{color:var(--charcoal-soft); font-size:15.5px; line-height:1.6; margin:0 auto;}
+
+  /* ---------- SIGNATURE DISH BANNER ---------- */
+  .signature-band{
+    background:var(--maroon); color:var(--rice); border-radius:20px;
+    padding:44px 48px; display:grid; grid-template-columns:1fr auto; gap:30px; align-items:center;
+  }
+  .signature-band .tag{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.16em; color:var(--turmeric); font-weight:600;
+  }
+  .signature-band h3.display{font-size:clamp(28px,3.4vw,38px); margin:10px 0 12px; font-weight:600;}
+  .signature-band p{font-size:15px; line-height:1.6; opacity:0.85; max-width:52ch; margin:0;}
+  .signature-band .price-chip{
+    text-align:center; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.25);
+    border-radius:14px; padding:22px 26px; min-width:150px;
+  }
+  .signature-band .price-chip .num{font-size:34px; font-weight:700; display:block;}
+  .signature-band .price-chip .lbl{font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em; opacity:0.8;}
+
+  /* ---------- MENU BOARD (laminated takeaway card look) ---------- */
+  .board-shell{display:flex; justify-content:center;}
+  .board{
+    background:var(--card); border-radius:4px;
+    border:1px solid var(--thread);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.03), 10px 10px 0 -8px var(--rice-deep), 10px 10px 0 -6px var(--brass);
+    padding:44px 40px 30px; width:100%; max-width:760px; transform:rotate(-0.6deg);
+    position:relative;
+  }
+  .board::before{
+    content:''; position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(2deg);
+    width:46px; height:20px; background:var(--turmeric); opacity:0.85; border-radius:2px;
+  }
+  .board-title{
+    text-align:center; font-size:12px; text-transform:uppercase; letter-spacing:0.22em;
+    color:var(--maroon); font-weight:600; margin-bottom:26px;
+  }
+  .menu-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:0;}
+  .menu-item{
+    padding:18px 4px; border-bottom:1px dashed var(--thread);
+    display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+  }
+  .menu-item:nth-child(odd){padding-right:24px; border-right:1px dashed var(--thread);}
+  .menu-item:nth-child(even){padding-left:24px;}
+  .menu-item .name{font-size:16px; font-weight:600;}
+  .menu-item .desc{display:block; font-size:12.5px; color:var(--charcoal-soft); font-weight:400; margin-top:3px; max-width:26ch;}
+  .menu-item .price{font-family:'IBM Plex Mono', monospace; font-size:14.5px; white-space:nowrap; color:var(--maroon); font-weight:500;}
+  .menu-note{
+    text-align:center; font-size:12.5px; color:var(--charcoal-soft); margin-top:24px; padding-top:18px;
+    border-top:1px solid var(--thread);
+  }
+
+  /* ---------- INFO / HOURS ---------- */
+  .info-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .info-card{
+    background:var(--card); border:1px solid var(--thread); border-radius:16px; padding:32px;
+  }
+  .info-card h3.display{font-size:20px; margin:0 0 18px; font-weight:600;}
+  .hours-row{display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-bottom:1px solid var(--thread);}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row .day{color:var(--charcoal-soft);}
+  .hours-row .time{font-family:'IBM Plex Mono', monospace; font-size:13px;}
+  .today{color:var(--maroon); font-weight:600;}
+
+  .loc-line{display:flex; gap:12px; margin-bottom:16px; font-size:14.5px; line-height:1.55;}
+  .loc-line .ico{
+    width:26px; height:26px; flex:none; border-radius:50%; background:var(--turmeric);
+    display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--charcoal);
+  }
+  .map-btn{
+    margin-top:8px; display:inline-block; background:var(--charcoal); color:var(--rice);
+    padding:11px 20px; border-radius:100px; font-size:13.5px; font-weight:600; text-decoration:none;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--thread); padding:34px 0; text-align:center;
+    font-size:12.5px; color:var(--charcoal-soft);
+  }
+  footer .fname{font-weight:600; color:var(--charcoal);}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr; padding-top:36px;}
+    .handi-stage{order:-1; height:280px;}
+    .info-grid{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:1fr;}
+    .menu-item:nth-child(odd){padding-right:4px; border-right:none;}
+    .menu-item:nth-child(even){padding-left:4px;}
+    .signature-band{grid-template-columns:1fr; text-align:center;}
+    .signature-band .price-chip{justify-self:center;}
+    nav .links{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="wrap">
+  <nav>
+    <div class="brand-mark">
+      <span class="display" style="font-size:19px; font-weight:700;">Super&nbsp;Star</span>
+      <span style="opacity:0.4;">·</span>
+      <span class="mono" style="font-size:11.5px; text-transform:uppercase;">Traditional Kitchen</span>
+    </div>
+    <div class="links">
+      <a href="#menu">Menu</a>
+      <a href="#hours">Hours</a>
+      <a href="#location">Location</a>
+    </div>
+    <a class="call-pill" href="tel:+971557838538">Call to order</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Al Khabaisi · Deira · Dubai</p>
+      <h1 class="display">Home-cooked<br><em>pulao & biryani,</em><br>made daily.</h1>
+      <p class="lede">A small takeaway kitchen on 20th Street doing what it's done every morning since it opened — slow-cooked mutton pulao, fresh biryani, and now tea and snacks too. No frills, no fuss, just proper desi cooking at prices that make sense.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="tel:+971557838538">Call +971 55 783 8538</a>
+        <a class="btn-ghost" href="#location">Get directions</a>
+      </div>
+      <div class="rating-line">
+        <span class="stars">★★★★☆</span>
+        <span>4.0 rating from 62 regulars</span>
+      </div>
+    </div>
+
+    <div class="handi-stage">
+      <svg class="steam" viewBox="0 0 170 180" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60,170 C40,140 80,120 55,90 C35,65 70,45 55,15"/>
+        <path d="M90,170 C110,145 75,118 95,88 C112,64 82,42 95,12"/>
+        <path d="M120,170 C100,142 132,116 108,86 C90,62 118,40 105,10"/>
+      </svg>
+      <svg width="300" height="230" viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="150" cy="214" rx="98" ry="14" fill="#2A1A12" opacity="0.08"/>
+        <path d="M60,90 Q60,190 150,190 Q240,190 240,90 L225,60 Q150,80 75,60 Z" fill="#A6783C"/>
+        <path d="M60,90 Q60,190 150,190 Q240,190 240,90 L225,90 Q150,108 75,90 Z" fill="#8C6330"/>
+        <ellipse cx="150" cy="60" rx="90" ry="20" fill="#C6934F"/>
+        <ellipse cx="150" cy="60" rx="90" ry="20" fill="none" stroke="#7A5527" stroke-width="3"/>
+        <ellipse cx="150" cy="58" rx="66" ry="13" fill="#E0A233"/>
+        <ellipse cx="150" cy="58" rx="66" ry="13" fill="#7A2128" opacity="0.14"/>
+        <rect x="20" y="105" width="26" height="14" rx="7" fill="#8C6330"/>
+        <rect x="254" y="105" width="26" height="14" rx="7" fill="#8C6330"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-head">
+      <p class="eyebrow">The kitchen</p>
+      <h2 class="display">What we're known for</h2>
+      <p>The menu stays short on purpose — a handful of dishes cooked properly rather than a hundred cooked in a hurry.</p>
+    </div>
+
+    <div class="signature-band">
+      <div>
+        <span class="tag">The regulars' order</span>
+        <h3 class="display">Mutton pulao</h3>
+        <p>Slow-simmered mutton over long-grain rice, the dish this kitchen built its name on. Ask for it fresh off the pot in the morning, when it's at its best.</p>
+      </div>
+      <div class="price-chip">
+        <span class="num">AED 15</span>
+        <span class="lbl">per plate, approx.</span>
+      </div>
+    </div>
+
+    <div style="height:44px;"></div>
+
+    <div class="board-shell">
+      <div class="board">
+        <p class="board-title">Today's board</p>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div><span class="name">Mutton pulao</span><span class="desc">Our signature — rich, spiced, slow-cooked</span></div>
+            <span class="price">AED 15</span>
+          </div>
+          <div class="menu-item">
+            <div><span class="name">Chicken biryani</span><span class="desc">Layered rice, house masala</span></div>
+            <span class="price">AED 12</span>
+          </div>
+          <div class="menu-item">
+            <div><span class="name">Beef pulao</span><span class="desc">A lighter, everyday favourite</span></div>
+            <span class="price">AED 12</span>
+          </div>
+          <div class="menu-item">
+            <div><span class="name">Plain rice & curry</span><span class="desc">Choice of daily curry</span></div>
+            <span class="price">AED 10</span>
+          </div>
+          <div class="menu-item">
+            <div><span class="name">Karak tea</span><span class="desc">Newly added — strong and sweet</span></div>
+            <span class="price">AED 2</span>
+          </div>
+          <div class="menu-item">
+            <div><span class="name">Evening snacks</span><span class="desc">Fresh-fried, changes daily</span></div>
+            <span class="price">AED 3</span>
+          </div>
+        </div>
+        <p class="menu-note">Takeaway only — no seating. Prices are approximate; confirm at the counter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="section-head">
+      <p class="eyebrow">Visit us</p>
+      <h2 class="display">Hours & location</h2>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3 class="display">Opening hours</h3>
+        <div class="hours-row"><span class="day">Monday</span><span class="time">6:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Tuesday</span><span class="time">6:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Wednesday</span><span class="time">6:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Thursday</span><span class="time">8:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Friday</span><span class="time">6:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">6:00 AM – 10:00 PM</span></div>
+      </div>
+
+      <div class="info-card" id="location">
+        <h3 class="display">Find the kitchen</h3>
+        <div class="loc-line">
+          <span class="ico">✆</span>
+          <span><a href="tel:+971557838538">+971 55 783 8538</a></span>
+        </div>
+        <div class="loc-line">
+          <span class="ico">⌂</span>
+          <span>20th Street, Al Khabaisi, Deira, Dubai, UAE</span>
+        </div>
+        <a class="map-btn" href="https://maps.app.goo.gl/TJ9AxgH3KvVVgPmj7" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="fname">Super Star Traditional Kitchen</span> — 20th Street, Al Khabaisi, Deira, Dubai
+  </footer>
+</div>
+
+</body>
+</html>
